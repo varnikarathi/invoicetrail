@@ -377,6 +377,8 @@ def reconcile_all(
         else:
             seen_noref_payments.append(payment)
 
+    session.flush()
+
     # Compute invoice totals & statuses (Rules 2, 3, 4c, 5)
     for inv in invoices_by_no.values():
         applied = session.scalars(
