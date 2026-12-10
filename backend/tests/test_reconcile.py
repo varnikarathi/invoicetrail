@@ -12,7 +12,12 @@ from sqlalchemy.orm import Session
 from app.db import create_db_engine, create_session_factory, init_db
 from app.models import Invoice, Payment, ReviewItem
 from app.schemas import ExtractedDocument
-from app.services.reconcile import apply_review_decision, ingest_document, reconcile_all
+from app.services.reconcile import (
+    apply_review_decision,
+    compute_totals_by_currency,
+    ingest_document,
+    reconcile_all,
+)
 
 TRUSTED = {"freelancer.example", "acme-pay.example", "northstar.example"}
 TODAY = dt.date(2026, 12, 10)
@@ -308,3 +313,96 @@ def test_unrelated_emails_ignored_and_review_decisions_persist(session: Session)
     assert review.decision == "confirmed"
     assert inv.status == "paid"
     assert inv.paid_amount == Decimal("500.00")
+
+
+def test_reconcile_is_idempotent(session: Session) -> None:
+    _add_invoice(session, ext_id="e1", inv_no="INV-IDEM-1", amount="1000.00")
+    _add_invoice(session, ext_id="e2", inv_no="INV-IDEM-2", amount="500.00")
+    _add_payment(session, ext_id="e3", inv_no="INV-IDEM-1", amount="1000.00", ref="R1")
+    _add_payment(session, ext_id="e4", inv_no="INV-IDEM-1", amount="1000.00", ref="R1")
+    _add_payment(session, ext_id="e5", inv_no=None, amount="500.00", ref="R2")
+
+    reconcile_all(session, today=TODAY, trusted_domains=TRUSTED)
+    snap1 = {
+        "invoices": [(i.invoice_number, i.status, i.paid_amount) for i in session.scalars(select(Invoice).order_by(Invoice.id)).all()],
+        "payments": [(p.id, p.status, p.is_duplicate) for p in session.scalars(select(Payment).order_by(Payment.id)).all()],
+        "reviews": [(r.id, r.reason_code, r.decision) for r in session.scalars(select(ReviewItem).order_by(ReviewItem.id)).all()],
+    }
+
+    reconcile_all(session, today=TODAY, trusted_domains=TRUSTED)
+    snap2 = {
+        "invoices": [(i.invoice_number, i.status, i.paid_amount) for i in session.scalars(select(Invoice).order_by(Invoice.id)).all()],
+        "payments": [(p.id, p.status, p.is_duplicate) for p in session.scalars(select(Payment).order_by(Payment.id)).all()],
+        "reviews": [(r.id, r.reason_code, r.decision) for r in session.scalars(select(ReviewItem).order_by(ReviewItem.id)).all()],
+    }
+    assert snap1 == snap2
+
+
+def test_several_partial_payments_overshooting_goes_to_review(session: Session) -> None:
+    inv = _add_invoice(session, ext_id="e1", inv_no="INV-MULTI-OVER", amount="500.00")
+    _add_payment(session, ext_id="e2", inv_no="INV-MULTI-OVER", amount="200.00", ref="P-1")
+    _add_payment(session, ext_id="e3", inv_no="INV-MULTI-OVER", amount="200.00", ref="P-2")
+    _add_payment(session, ext_id="e4", inv_no="INV-MULTI-OVER", amount="150.00", ref="P-3")
+
+    reconcile_all(session, today=TODAY, trusted_domains=TRUSTED)
+    assert inv.status == "review"
+    assert inv.paid_amount == Decimal("550.00")
+
+
+def test_equal_amount_payments_different_invoices_within_3_days_not_review(
+    session: Session,
+) -> None:
+    inv_a = _add_invoice(session, ext_id="e1", inv_no="INV-A", amount="800.00")
+    inv_b = _add_invoice(session, ext_id="e2", inv_no="INV-B", amount="800.00")
+    _add_payment(
+        session,
+        ext_id="e3",
+        inv_no="INV-A",
+        amount="800.00",
+        date="2026-11-10",
+        ref="REF-A",
+    )
+    _add_payment(
+        session,
+        ext_id="e4",
+        inv_no="INV-B",
+        amount="800.00",
+        date="2026-11-11",
+        ref="REF-B",
+    )
+
+    reconcile_all(session, today=TODAY, trusted_domains=TRUSTED)
+    assert inv_a.status == "paid"
+    assert inv_b.status == "paid"
+    assert session.scalars(select(ReviewItem)).all() == []
+
+
+def test_overdue_total_uses_balance_remaining_for_partly_paid_overdue(
+    session: Session,
+) -> None:
+    inv = _add_invoice(
+        session,
+        ext_id="e1",
+        inv_no="INV-BAL",
+        amount="1000.00",
+        currency="EUR",
+        due_date="2026-12-01",
+    )
+    _add_payment(
+        session,
+        ext_id="e2",
+        inv_no="INV-BAL",
+        amount="400.00",
+        currency="EUR",
+        ref="P-BAL",
+    )
+    reconcile_all(session, today=TODAY, trusted_domains=TRUSTED)
+
+    assert inv.status == "partly_paid"
+    assert inv.is_overdue is True
+    assert inv.days_overdue == 9
+    assert inv.balance_remaining == Decimal("600.00")
+
+    totals = compute_totals_by_currency(session)
+    assert totals["EUR"]["overdue_total"] == Decimal("600.00")
+    assert totals["EUR"]["outstanding_total"] == Decimal("600.00")
