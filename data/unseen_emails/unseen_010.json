@@ -1,0 +1,8 @@
+{
+  "id": "unseen_010",
+  "sender": "ap@boreal-sys.example",
+  "recipient": "billing@freelancer.example",
+  "subject": "ACH99201 sent",
+  "date": "2026-07-14",
+  "body": "Boreal Systems pushed $450.00 on 14 Jul 2026 for INV-2026-409. ACH ref: ACH99201."
+}

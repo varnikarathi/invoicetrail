@@ -1,0 +1,8 @@
+{
+  "id": "unseen_005",
+  "sender": "billing@freelancer.example",
+  "recipient": "accounts@solstice-media.example",
+  "subject": "Solstice Media - May retainer",
+  "date": "2026-05-01",
+  "body": "Invoice: INV-2026-405\nDate: 1st May 2026\nDue: 31st May 2026\nTotal: £820.00\n\nThank you for your business!"
+}

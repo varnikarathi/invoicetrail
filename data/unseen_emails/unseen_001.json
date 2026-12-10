@@ -1,0 +1,8 @@
+{
+  "id": "unseen_001",
+  "sender": "billing@freelancer.example",
+  "recipient": "finance@kestrel-robotics.example",
+  "subject": "Fwd: March sprint bill (INV-2026-401)",
+  "date": "2026-03-03",
+  "body": "Hey folks at Kestrel Robotics,\n\nSending over the bill for the 3rd of March, 2026.\n- Ref: INV-2026-401\n- Amount: 1.250,00 EUR\n- Please settle by 17 March 2026.\n\nCheers,\nAlex"
+}

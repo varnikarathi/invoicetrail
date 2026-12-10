@@ -1,0 +1,8 @@
+{
+  "id": "unseen_002",
+  "sender": "treasury@kestrel-robotics.example",
+  "recipient": "billing@freelancer.example",
+  "subject": "SEPA-88210 // settled",
+  "date": "2026-03-15",
+  "body": "Just a quick heads up: we wired 1.250,00 EUR today (15 Mar 2026) covering INV-2026-401. Reference SEPA-88210.\n-- Kestrel Robotics Treasury"
+}

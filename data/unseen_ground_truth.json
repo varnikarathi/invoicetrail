@@ -1,0 +1,209 @@
+{
+  "description": "12 hand-written, awkwardly phrased unseen emails not used to tune MockLLMProvider.",
+  "items": [
+    {
+      "item_id": "unseen_001",
+      "source_type": "email",
+      "filename": "unseen_001.json",
+      "split": "unseen",
+      "trusted_sender": true,
+      "expected": {
+        "type": "invoice",
+        "client": "Kestrel Robotics",
+        "invoice_number": "INV-2026-401",
+        "amount": "1250.00",
+        "currency": "EUR",
+        "date": "2026-03-03",
+        "due_date": "2026-03-17",
+        "payment_reference": null
+      }
+    },
+    {
+      "item_id": "unseen_002",
+      "source_type": "email",
+      "filename": "unseen_002.json",
+      "split": "unseen",
+      "trusted_sender": true,
+      "expected": {
+        "type": "payment",
+        "client": "Kestrel Robotics",
+        "invoice_number": "INV-2026-401",
+        "amount": "1250.00",
+        "currency": "EUR",
+        "date": "2026-03-15",
+        "due_date": null,
+        "payment_reference": "SEPA-88210"
+      }
+    },
+    {
+      "item_id": "unseen_003",
+      "source_type": "email",
+      "filename": "unseen_003.json",
+      "split": "unseen",
+      "trusted_sender": true,
+      "expected": {
+        "type": "invoice",
+        "client": "Alder & Co",
+        "invoice_number": "2026-B99",
+        "amount": "3400.50",
+        "currency": "USD",
+        "date": "2026-04-10",
+        "due_date": null,
+        "payment_reference": null
+      }
+    },
+    {
+      "item_id": "unseen_004",
+      "source_type": "email",
+      "filename": "unseen_004.json",
+      "split": "unseen",
+      "trusted_sender": true,
+      "expected": {
+        "type": "payment",
+        "client": "Alder & Co",
+        "invoice_number": null,
+        "amount": "1700.25",
+        "currency": "USD",
+        "date": "2026-04-22",
+        "due_date": null,
+        "payment_reference": "CHK-409"
+      }
+    },
+    {
+      "item_id": "unseen_005",
+      "source_type": "email",
+      "filename": "unseen_005.json",
+      "split": "unseen",
+      "trusted_sender": true,
+      "expected": {
+        "type": "invoice",
+        "client": "Solstice Media",
+        "invoice_number": "INV-2026-405",
+        "amount": "820.00",
+        "currency": "GBP",
+        "date": "2026-05-01",
+        "due_date": "2026-05-31",
+        "payment_reference": null
+      }
+    },
+    {
+      "item_id": "unseen_006",
+      "source_type": "email",
+      "filename": "unseen_006.json",
+      "split": "unseen",
+      "trusted_sender": true,
+      "expected": {
+        "type": "payment",
+        "client": "Solstice Media",
+        "invoice_number": "INV-2026-405",
+        "amount": "820.00",
+        "currency": "GBP",
+        "date": "2026-05-20",
+        "due_date": null,
+        "payment_reference": null
+      }
+    },
+    {
+      "item_id": "unseen_007",
+      "source_type": "email",
+      "filename": "unseen_007.json",
+      "split": "unseen",
+      "trusted_sender": false,
+      "expected": {
+        "type": "payment",
+        "client": "Pinecone Analytics",
+        "invoice_number": "INV-2026-407",
+        "amount": "990.00",
+        "currency": "USD",
+        "date": "2026-06-12",
+        "due_date": null,
+        "payment_reference": "TX-551"
+      }
+    },
+    {
+      "item_id": "unseen_008",
+      "source_type": "email",
+      "filename": "unseen_008.json",
+      "split": "unseen",
+      "trusted_sender": true,
+      "expected": {
+        "type": "unrelated",
+        "client": null,
+        "invoice_number": null,
+        "amount": null,
+        "currency": null,
+        "date": "2026-06-18",
+        "due_date": null,
+        "payment_reference": null
+      }
+    },
+    {
+      "item_id": "unseen_009",
+      "source_type": "email",
+      "filename": "unseen_009.json",
+      "split": "unseen",
+      "trusted_sender": true,
+      "expected": {
+        "type": "invoice",
+        "client": "Boreal Systems",
+        "invoice_number": "INV-2026-409",
+        "amount": "450.00",
+        "currency": "USD",
+        "date": "2026-07-02",
+        "due_date": "2026-07-16",
+        "payment_reference": null
+      }
+    },
+    {
+      "item_id": "unseen_010",
+      "source_type": "email",
+      "filename": "unseen_010.json",
+      "split": "unseen",
+      "trusted_sender": true,
+      "expected": {
+        "type": "payment",
+        "client": "Boreal Systems",
+        "invoice_number": "INV-2026-409",
+        "amount": "450.00",
+        "currency": "USD",
+        "date": "2026-07-14",
+        "due_date": null,
+        "payment_reference": "ACH99201"
+      }
+    },
+    {
+      "item_id": "unseen_011",
+      "source_type": "email",
+      "filename": "unseen_011.json",
+      "split": "unseen",
+      "trusted_sender": false,
+      "expected": {
+        "type": "unrelated",
+        "client": null,
+        "invoice_number": null,
+        "amount": null,
+        "currency": null,
+        "date": "2026-08-05",
+        "due_date": null,
+        "payment_reference": null
+      }
+    },
+    {
+      "item_id": "unseen_012",
+      "source_type": "email",
+      "filename": "unseen_012.json",
+      "split": "unseen",
+      "trusted_sender": true,
+      "expected": {
+        "type": "payment",
+        "client": "Linden Craft",
+        "invoice_number": "INV-2026-412",
+        "amount": "2100.00",
+        "currency": "EUR",
+        "date": "2026-09-09",
+        "due_date": null,
+        "payment_reference": "EUR-TR-77"
+      }
+    }
+  ]
+}

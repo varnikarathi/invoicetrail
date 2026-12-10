@@ -1,0 +1,8 @@
+{
+  "id": "unseen_006",
+  "sender": "accounts@solstice-media.example",
+  "recipient": "billing@freelancer.example",
+  "subject": "Paid!",
+  "date": "2026-05-20",
+  "body": "Paid £820.00 today (20/05/2026) for INV-2026-405. No ref number on our end.\n- Solstice Media"
+}

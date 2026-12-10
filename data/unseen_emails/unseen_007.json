@@ -1,0 +1,8 @@
+{
+  "id": "unseen_007",
+  "sender": "noreply@pinecone-billing-helpdesk.example",
+  "recipient": "billing@freelancer.example",
+  "subject": "Notice: INV-2026-407 cleared",
+  "date": "2026-06-12",
+  "body": "Pinecone Analytics transferred USD 990 on June 12, 2026 against INV-2026-407 (trace TX-551)."
+}

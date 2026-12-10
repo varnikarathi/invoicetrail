@@ -1,0 +1,8 @@
+{
+  "id": "unseen_011",
+  "sender": "newsletter@uxnotes.example",
+  "recipient": "billing@freelancer.example",
+  "subject": "Issue 88: Tables vs Cards",
+  "date": "2026-08-05",
+  "body": "In this edition we compare tabular numerals and thin borders for accounting UIs."
+}

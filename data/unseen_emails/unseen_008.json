@@ -1,0 +1,8 @@
+{
+  "id": "unseen_008",
+  "sender": "events@northstar-pay.example",
+  "recipient": "billing@freelancer.example",
+  "subject": "Summer mixer RSVP",
+  "date": "2026-06-18",
+  "body": "Join us on the 25th of June for drinks! No budget or invoices needed, just bring yourself."
+}

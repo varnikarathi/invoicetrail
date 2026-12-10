@@ -1,0 +1,8 @@
+{
+  "id": "unseen_004",
+  "sender": "ap@alderco.example",
+  "recipient": "billing@freelancer.example",
+  "subject": "Check mailed",
+  "date": "2026-04-22",
+  "body": "Hi, Alder & Co mailed check #CHK-409 for $1,700.25 on 22 Apr 2026. Forgot which invoice # it was for."
+}

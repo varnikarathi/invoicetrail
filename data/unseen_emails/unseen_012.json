@@ -1,0 +1,8 @@
+{
+  "id": "unseen_012",
+  "sender": "pay@linden-craft.example",
+  "recipient": "billing@freelancer.example",
+  "subject": "Wire notice - Linden Craft",
+  "date": "2026-09-09",
+  "body": "Transferred 2.100,00 EUR on the 9th of September 2026 for INV-2026-412. Ref: EUR-TR-77."
+}

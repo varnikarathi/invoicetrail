@@ -1,0 +1,8 @@
+{
+  "id": "unseen_009",
+  "sender": "billing@freelancer.example",
+  "recipient": "ap@boreal-sys.example",
+  "subject": "Boreal Systems // July invoice",
+  "date": "2026-07-02",
+  "body": "Bill ID: INV-2026-409\nIssued: July 2nd, 2026\nDue on: July 16th, 2026\nAmount due: 450 USD"
+}
