@@ -73,6 +73,12 @@ class Invoice(Base):
         "Payment", back_populates="invoice", foreign_keys="Payment.invoice_id"
     )
 
+    @property
+    def balance_remaining(self) -> Decimal:
+        """Return remaining unpaid balance (Decimal), clamped at 0.00."""
+        remaining = Decimal(self.amount) - Decimal(self.paid_amount)
+        return remaining if remaining > Decimal("0.00") else Decimal("0.00")
+
 
 class Payment(Base):
     __tablename__ = "payments"

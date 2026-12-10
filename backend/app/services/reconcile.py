@@ -293,6 +293,11 @@ def reconcile_all(
                     if (prev.client or "").strip().lower() == norm_client
                     and prev.amount == payment.amount
                     and prev.currency == payment.currency
+                    and (
+                        not payment.invoice_number
+                        or not prev.invoice_number
+                        or prev.invoice_number == payment.invoice_number
+                    )
                     and abs((payment.payment_date - prev.payment_date).days) <= CLOSE_DATE_WINDOW_DAYS
                 ),
                 None,
@@ -462,3 +467,31 @@ def apply_review_decision(
     session.flush()
     reconcile_all(session, today=today, trusted_domains=trusted_domains)
     return item
+
+
+def compute_totals_by_currency(session: Session) -> dict[str, dict[str, Decimal | int]]:
+    """Compute outstanding and overdue totals per currency using balance_remaining.
+
+    Never sums different currencies into one total.
+    """
+    invoices = session.scalars(select(Invoice)).all()
+    totals: dict[str, dict[str, Decimal | int]] = {}
+    for inv in invoices:
+        rem = inv.balance_remaining
+        if rem <= Decimal("0.00"):
+            continue
+        bucket = totals.setdefault(
+            inv.currency,
+            {
+                "outstanding_total": Decimal("0.00"),
+                "outstanding_count": 0,
+                "overdue_total": Decimal("0.00"),
+                "overdue_count": 0,
+            },
+        )
+        bucket["outstanding_total"] = Decimal(bucket["outstanding_total"]) + rem
+        bucket["outstanding_count"] = int(bucket["outstanding_count"]) + 1
+        if inv.is_overdue:
+            bucket["overdue_total"] = Decimal(bucket["overdue_total"]) + rem
+            bucket["overdue_count"] = int(bucket["overdue_count"]) + 1
+    return totals
