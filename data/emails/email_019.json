@@ -1,0 +1,8 @@
+{
+  "id": "email_019",
+  "sender": "billing@freelancer.example",
+  "recipient": "ap@veridian-finance.example",
+  "subject": "Billing statement INV-2026-019 - Veridian Retail",
+  "date": "2026-10-02",
+  "body": "Hello Veridian Retail,\n\nAttached is your billing summary (INV-2026-019), issued on 2026-10-02.\nTotal balance owed: 2900.00 USD. Kindly remit before 2026-11-01.\n\nBest regards,\nAlex Rivera"
+}

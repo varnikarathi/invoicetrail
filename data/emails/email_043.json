@@ -1,0 +1,8 @@
+{
+  "id": "email_043",
+  "sender": "ap@northstar-pay.example",
+  "recipient": "billing@freelancer.example",
+  "subject": "Payment sent for INV-2026-011",
+  "date": "2026-11-22",
+  "body": "Hi,\n\nWe sent USD 1950.00 for INV-2026-011 on 2026-11-22.\n\nNorthstar Labs"
+}

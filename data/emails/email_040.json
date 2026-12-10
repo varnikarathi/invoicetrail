@@ -1,0 +1,8 @@
+{
+  "id": "email_040",
+  "sender": "ap@veridian-finance.example",
+  "recipient": "billing@freelancer.example",
+  "subject": "Installment transfer PAY-9001B (INV-2026-009)",
+  "date": "2026-11-20",
+  "body": "Hello,\n\nOn 2026-11-20 we released 800.00 EUR as part of INV-2026-009.\nReference ID: PAY-9001B.\n\nVeridian Retail"
+}

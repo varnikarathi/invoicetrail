@@ -1,0 +1,8 @@
+{
+  "id": "email_002",
+  "sender": "billing@freelancer.example",
+  "recipient": "ap@harbor-pay.example",
+  "subject": "Invoice INV-2026-002 for Harbor Studio",
+  "date": "2026-10-05",
+  "body": "Hi Harbor Studio team,\n\nPlease find invoice INV-2026-002 dated 2026-10-05 for USD 1850.00.\nPayment is due by 2026-11-04.\n\nThanks,\nAlex Rivera"
+}

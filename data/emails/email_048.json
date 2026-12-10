@@ -1,0 +1,8 @@
+{
+  "id": "email_048",
+  "sender": "payments@blueoak-finance.example",
+  "recipient": "billing@freelancer.example",
+  "subject": "Wire confirmation WIRE-NOINV-04",
+  "date": "2026-11-30",
+  "body": "Hello,\n\nBlueOak Consulting initiated a wire of 2050.00 USD dated 2026-11-30 (ref WIRE-NOINV-04). Let us know if you need anything else."
+}

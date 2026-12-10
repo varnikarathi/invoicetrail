@@ -1,0 +1,8 @@
+{
+  "id": "email_032",
+  "sender": "payments@veridian-finance.example",
+  "recipient": "billing@freelancer.example",
+  "subject": "Remittance advice: WIRE-9019",
+  "date": "2026-10-28",
+  "body": "Dear Alex,\n\nFunds totaling 2900.00 USD were transferred on 2026-10-28 to settle INV-2026-019.\nBank trace ID: WIRE-9019.\n\nThank you,\nVeridian Retail Finance"
+}

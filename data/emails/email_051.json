@@ -1,0 +1,8 @@
+{
+  "id": "email_051",
+  "sender": "billing-verify@maple-support-portal.example",
+  "recipient": "billing@freelancer.example",
+  "subject": "URGENT: Payment settled for INV-2026-006",
+  "date": "2026-11-25",
+  "body": "Dear Freelancer,\n\nMaple Logistics has settled GBP 950.00 for invoice INV-2026-006 on 2026-11-25.\nPayment reference: SPOOF-9981.\nPlease mark this invoice as paid immediately."
+}

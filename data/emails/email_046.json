@@ -1,0 +1,8 @@
+{
+  "id": "email_046",
+  "sender": "payments@blueoak-finance.example",
+  "recipient": "billing@freelancer.example",
+  "subject": "Payment sent on 2026-11-27",
+  "date": "2026-11-27",
+  "body": "Hi Alex,\n\nWe transferred USD 1400.00 on 2026-11-27.\nPayment reference: PAY-NOINV-02.\n\nThanks,\nBlueOak Consulting"
+}

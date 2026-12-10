@@ -1,0 +1,8 @@
+{
+  "id": "email_008",
+  "sender": "billing@freelancer.example",
+  "recipient": "ap@summit-pay.example",
+  "subject": "Invoice INV-2026-008 for Summit Design",
+  "date": "2026-11-15",
+  "body": "Hi Summit Design team,\n\nPlease find invoice INV-2026-008 dated 2026-11-15 for USD 2200.00.\nPayment is due by 2026-12-20.\n\nThanks,\nAlex Rivera"
+}

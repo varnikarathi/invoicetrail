@@ -1,0 +1,8 @@
+{
+  "id": "email_010",
+  "sender": "billing@freelancer.example",
+  "recipient": "ap@acme-payments.example",
+  "subject": "Invoice INV-2026-010 for Acme Corp",
+  "date": "2026-11-01",
+  "body": "Hi Acme Corp team,\n\nPlease find invoice INV-2026-010 dated 2026-11-01 for USD 1200.00.\nPayment is due by 2026-12-01.\n\nThanks,\nAlex Rivera"
+}

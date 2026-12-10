@@ -1,0 +1,8 @@
+{
+  "id": "email_004",
+  "sender": "billing@freelancer.example",
+  "recipient": "ap@crescent-ap.example",
+  "subject": "Invoice INV-2026-004 for Crescent Health",
+  "date": "2026-10-12",
+  "body": "Hi Crescent Health team,\n\nPlease find invoice INV-2026-004 dated 2026-10-12 for USD 1500.00.\nPayment is due by 2026-11-11.\n\nThanks,\nAlex Rivera"
+}

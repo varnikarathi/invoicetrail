@@ -1,0 +1,8 @@
+{
+  "id": "email_020",
+  "sender": "billing@freelancer.example",
+  "recipient": "ap@acme-payments.example",
+  "subject": "Billing statement INV-2026-020 - Acme Corp",
+  "date": "2026-10-14",
+  "body": "Hello Acme Corp,\n\nAttached is your billing summary (INV-2026-020), issued on 2026-10-14.\nTotal balance owed: 1350.00 EUR. Kindly remit before 2026-11-13.\n\nBest regards,\nAlex Rivera"
+}

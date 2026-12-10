@@ -1,0 +1,8 @@
+{
+  "id": "email_007",
+  "sender": "billing@freelancer.example",
+  "recipient": "ap@riverstone-ap.example",
+  "subject": "Invoice INV-2026-007 for Riverstone Media",
+  "date": "2026-10-20",
+  "body": "Hi Riverstone Media team,\n\nPlease find invoice INV-2026-007 dated 2026-10-20 for USD 4000.00.\nPayment is due by 2026-11-19.\n\nThanks,\nAlex Rivera"
+}

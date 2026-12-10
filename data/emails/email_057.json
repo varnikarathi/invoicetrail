@@ -1,0 +1,8 @@
+{
+  "id": "email_057",
+  "sender": "receipts@coffeeclub.example",
+  "recipient": "billing@freelancer.example",
+  "subject": "Your monthly coffee bean box",
+  "date": "2026-11-21",
+  "body": "Your Ethiopia Yirgacheffe roast has shipped! Tracking #CC-4412."
+}

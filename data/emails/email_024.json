@@ -1,0 +1,8 @@
+{
+  "id": "email_024",
+  "sender": "billing@freelancer.example",
+  "recipient": "ap@crescent-ap.example",
+  "subject": "Billing statement INV-2026-024 - Crescent Health",
+  "date": "2026-11-26",
+  "body": "Hello Crescent Health,\n\nAttached is your billing summary (INV-2026-024), issued on 2026-11-26.\nTotal balance owed: 980.00 USD. Kindly remit before 2026-12-28.\n\nBest regards,\nAlex Rivera"
+}

@@ -1,0 +1,8 @@
+{
+  "id": "email_050",
+  "sender": "ap@brightpath-billing.example",
+  "recipient": "billing@freelancer.example",
+  "subject": "Payment for INV-2026-015",
+  "date": "2026-11-30",
+  "body": "Hello,\n\nWe paid USD 1100.00 for invoice INV-2026-015 on 2026-11-30.\nPayment reference: PAY-CURR-15.\n\nBrightPath Edu"
+}

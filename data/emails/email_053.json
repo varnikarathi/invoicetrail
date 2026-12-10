@@ -1,0 +1,8 @@
+{
+  "id": "email_053",
+  "sender": "news@devtools.example",
+  "recipient": "billing@freelancer.example",
+  "subject": "Weekly Python Digest #142",
+  "date": "2026-11-04",
+  "body": "Top articles this week: typing improvements, SQLAlchemy 2.0 patterns, and FastAPI tips."
+}

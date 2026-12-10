@@ -1,0 +1,8 @@
+{
+  "id": "email_037",
+  "sender": "ap@summit-pay.example",
+  "recipient": "billing@freelancer.example",
+  "subject": "Partial payment for INV-2026-008",
+  "date": "2026-11-25",
+  "body": "Hi Alex,\n\nHere is an installment of USD 1000.00 toward INV-2026-008 dated 2026-11-25.\nPayment reference: PAY-8001A.\n\nSummit Design Finance"
+}

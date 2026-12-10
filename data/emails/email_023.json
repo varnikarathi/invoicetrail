@@ -1,0 +1,8 @@
+{
+  "id": "email_023",
+  "sender": "billing@freelancer.example",
+  "recipient": "ap@blueoak-finance.example",
+  "subject": "Billing statement INV-2026-023 - BlueOak Consulting",
+  "date": "2026-11-04",
+  "body": "Hello BlueOak Consulting,\n\nAttached is your billing summary (INV-2026-023), issued on 2026-11-04.\nTotal balance owed: 2050.00 USD. Kindly remit before 2026-12-04.\n\nBest regards,\nAlex Rivera"
+}

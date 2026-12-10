@@ -1,0 +1,8 @@
+{
+  "id": "email_059",
+  "sender": "noreply@gitservice.example",
+  "recipient": "billing@freelancer.example",
+  "subject": "Security alert: new SSH key added",
+  "date": "2026-11-28",
+  "body": "A new SSH key was added to your account on 2026-11-28."
+}

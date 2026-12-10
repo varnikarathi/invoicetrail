@@ -1,0 +1,8 @@
+{
+  "id": "email_021",
+  "sender": "billing@freelancer.example",
+  "recipient": "ap@northstar-pay.example",
+  "subject": "Billing statement INV-2026-021 - Northstar Labs",
+  "date": "2026-11-02",
+  "body": "Hello Northstar Labs,\n\nAttached is your billing summary (INV-2026-021), issued on 2026-11-02.\nTotal balance owed: 3400.00 USD. Kindly remit before 2026-12-02.\n\nBest regards,\nAlex Rivera"
+}

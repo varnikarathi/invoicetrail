@@ -1,0 +1,8 @@
+{
+  "id": "email_060",
+  "sender": "alex@coworking.example",
+  "recipient": "billing@freelancer.example",
+  "subject": "Desk renewal reminder",
+  "date": "2026-12-01",
+  "body": "Hi Alex, let us know if you'd like to keep desk #14 for January."
+}

@@ -1,0 +1,8 @@
+{
+  "id": "email_038",
+  "sender": "ap@summit-pay.example",
+  "recipient": "billing@freelancer.example",
+  "subject": "Installment transfer PAY-8001B (INV-2026-008)",
+  "date": "2026-12-02",
+  "body": "Hello,\n\nOn 2026-12-02 we released 500.00 USD as part of INV-2026-008.\nReference ID: PAY-8001B.\n\nSummit Design"
+}

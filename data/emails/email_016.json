@@ -1,0 +1,8 @@
+{
+  "id": "email_016",
+  "sender": "billing@freelancer.example",
+  "recipient": "ap@maple-payments.example",
+  "subject": "Invoice INV-2026-016 for Maple Logistics",
+  "date": "2026-11-20",
+  "body": "Hi Maple Logistics team,\n\nPlease find invoice INV-2026-016 dated 2026-11-20 for USD 3100.00.\nPayment is due by 2026-12-22.\n\nThanks,\nAlex Rivera"
+}

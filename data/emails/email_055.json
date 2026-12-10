@@ -1,0 +1,8 @@
+{
+  "id": "email_055",
+  "sender": "support@cloudhost.example",
+  "recipient": "billing@freelancer.example",
+  "subject": "Scheduled maintenance notice",
+  "date": "2026-11-14",
+  "body": "Our EU-West cluster will undergo routine maintenance on Sunday from 02:00 to 03:00 UTC."
+}

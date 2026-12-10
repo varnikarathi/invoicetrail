@@ -1,0 +1,8 @@
+{
+  "id": "email_035",
+  "sender": "ap@riverstone-ap.example",
+  "recipient": "billing@freelancer.example",
+  "subject": "Partial payment for INV-2026-007",
+  "date": "2026-11-05",
+  "body": "Hi Alex,\n\nHere is an installment of USD 1500.00 toward INV-2026-007 dated 2026-11-05.\nPayment reference: PAY-7001A.\n\nRiverstone Media Finance"
+}

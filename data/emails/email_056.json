@@ -1,0 +1,8 @@
+{
+  "id": "email_056",
+  "sender": "hr@northstar-pay.example",
+  "recipient": "billing@freelancer.example",
+  "subject": "Office holiday schedule",
+  "date": "2026-11-19",
+  "body": "Just a quick note that our office will be closed on November 27-28."
+}

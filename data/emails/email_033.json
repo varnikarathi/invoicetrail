@@ -1,0 +1,8 @@
+{
+  "id": "email_033",
+  "sender": "payments@acme-payments.example",
+  "recipient": "billing@freelancer.example",
+  "subject": "Remittance advice: WIRE-9020",
+  "date": "2026-11-10",
+  "body": "Dear Alex,\n\nFunds totaling 1350.00 EUR were transferred on 2026-11-10 to settle INV-2026-020.\nBank trace ID: WIRE-9020.\n\nThank you,\nAcme Corp Finance"
+}

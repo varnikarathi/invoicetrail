@@ -1,0 +1,8 @@
+{
+  "id": "email_042",
+  "sender": "alerts@acme-payments.example",
+  "recipient": "billing@freelancer.example",
+  "subject": "Automated bank notice: ACH settled PAY-DUP-1010",
+  "date": "2026-11-19",
+  "body": "Automated notification:\n\nAn ACH transfer of 1200.00 USD from Acme Corp for INV-2026-010 cleared on 2026-11-18. Trace reference: PAY-DUP-1010."
+}

@@ -1,0 +1,8 @@
+{
+  "id": "email_031",
+  "sender": "payments@riverstone-ap.example",
+  "recipient": "billing@freelancer.example",
+  "subject": "Payment sent for INV-2026-027",
+  "date": "2026-11-28",
+  "body": "Hello,\n\nWe have sent a payment of USD 2250.00 for invoice INV-2026-027 on 2026-11-28.\nPayment reference: PAY-1027.\n\nRegards,\nRiverstone Media Accounts Payable"
+}

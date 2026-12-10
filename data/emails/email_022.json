@@ -1,0 +1,8 @@
+{
+  "id": "email_022",
+  "sender": "billing@freelancer.example",
+  "recipient": "ap@harbor-pay.example",
+  "subject": "Billing statement INV-2026-022 - Harbor Studio",
+  "date": "2026-11-22",
+  "body": "Hello Harbor Studio,\n\nAttached is your billing summary (INV-2026-022), issued on 2026-11-22.\nTotal balance owed: 1650.00 GBP. Kindly remit before 2026-12-24.\n\nBest regards,\nAlex Rivera"
+}

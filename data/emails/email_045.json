@@ -1,0 +1,8 @@
+{
+  "id": "email_045",
+  "sender": "payments@harbor-pay.example",
+  "recipient": "billing@freelancer.example",
+  "subject": "Payment sent on 2026-11-26",
+  "date": "2026-11-26",
+  "body": "Hi Alex,\n\nWe transferred USD 2100.00 on 2026-11-26.\nPayment reference: PAY-NOINV-01.\n\nThanks,\nHarbor Studio"
+}

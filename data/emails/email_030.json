@@ -1,0 +1,8 @@
+{
+  "id": "email_030",
+  "sender": "payments@maple-payments.example",
+  "recipient": "billing@freelancer.example",
+  "subject": "Payment sent for INV-2026-026",
+  "date": "2026-11-21",
+  "body": "Hello,\n\nWe have sent a payment of EUR 1800.00 for invoice INV-2026-026 on 2026-11-21.\nPayment reference: PAY-1026.\n\nRegards,\nMaple Logistics Accounts Payable"
+}

@@ -1,0 +1,8 @@
+{
+  "id": "email_011",
+  "sender": "billing@freelancer.example",
+  "recipient": "ap@northstar-pay.example",
+  "subject": "Invoice INV-2026-011 for Northstar Labs",
+  "date": "2026-11-03",
+  "body": "Hi Northstar Labs team,\n\nPlease find invoice INV-2026-011 dated 2026-11-03 for USD 1950.00.\nPayment is due by 2026-12-03.\n\nThanks,\nAlex Rivera"
+}

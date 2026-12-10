@@ -1,0 +1,8 @@
+{
+  "id": "email_044",
+  "sender": "finance@northstar-pay.example",
+  "recipient": "billing@freelancer.example",
+  "subject": "Follow-up: payment processed for INV-2026-011",
+  "date": "2026-11-23",
+  "body": "Hello,\n\nConfirming USD 1950.00 was processed for INV-2026-011 on 2026-11-23.\n\nNorthstar Labs"
+}

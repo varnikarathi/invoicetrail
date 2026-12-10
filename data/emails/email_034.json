@@ -1,0 +1,8 @@
+{
+  "id": "email_034",
+  "sender": "payments@crescent-ap.example",
+  "recipient": "billing@freelancer.example",
+  "subject": "Remittance advice: WIRE-9024",
+  "date": "2026-12-03",
+  "body": "Dear Alex,\n\nFunds totaling 980.00 USD were transferred on 2026-12-03 to settle INV-2026-024.\nBank trace ID: WIRE-9024.\n\nThank you,\nCrescent Health Finance"
+}

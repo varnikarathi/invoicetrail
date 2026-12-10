@@ -1,0 +1,8 @@
+{
+  "id": "email_054",
+  "sender": "calendar@workspace.example",
+  "recipient": "billing@freelancer.example",
+  "subject": "Invitation: Q4 Design Sync",
+  "date": "2026-11-09",
+  "body": "You have been invited to Q4 Design Sync on Thursday at 10:00 AM."
+}

@@ -1,0 +1,8 @@
+{
+  "id": "email_013",
+  "sender": "billing@freelancer.example",
+  "recipient": "ap@blueoak-finance.example",
+  "subject": "Invoice INV-2026-013 for BlueOak Consulting",
+  "date": "2026-11-08",
+  "body": "Hi BlueOak Consulting team,\n\nPlease find invoice INV-2026-013 dated 2026-11-08 for USD 1400.00.\nPayment is due by 2026-12-08.\n\nThanks,\nAlex Rivera"
+}

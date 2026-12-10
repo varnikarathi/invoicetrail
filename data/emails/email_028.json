@@ -1,0 +1,8 @@
+{
+  "id": "email_028",
+  "sender": "payments@crescent-ap.example",
+  "recipient": "billing@freelancer.example",
+  "subject": "Payment sent for INV-2026-004",
+  "date": "2026-11-05",
+  "body": "Hello,\n\nWe have sent a payment of USD 1500.00 for invoice INV-2026-004 on 2026-11-05.\nPayment reference: PAY-1004.\n\nRegards,\nCrescent Health Accounts Payable"
+}
