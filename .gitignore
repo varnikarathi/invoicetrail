@@ -1,0 +1,41 @@
+# Environments & secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+credentials.json
+token.json
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+.turbo/
+npm-debug.log*
+
+# Databases & volumes
+*.db
+*.sqlite
+*.sqlite3
+pgdata/
+postgres_data/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
