@@ -25,11 +25,11 @@ export function AppNav({ pendingReviewCount }: AppNavProps) {
 
   return (
     <header className="border-b border-gray-200 bg-white">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-4 py-4">
+      <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:py-4">
         <Link href="/" className="text-lg font-semibold tracking-tight text-gray-900">
           InvoiceTrail
         </Link>
-        <nav aria-label="Primary navigation" className="flex items-center gap-6">
+        <nav aria-label="Primary navigation" className="flex flex-wrap items-center gap-4 sm:gap-6">
           {links.map((link) => {
             const active =
               link.href === "/"

@@ -32,7 +32,7 @@ export default function OverviewPage() {
   return (
     <>
       <AppNav pendingReviewCount={data?.pending_review_count} />
-      <main className="mx-auto max-w-5xl space-y-6 px-4 py-6">
+      <main className="mx-auto w-full max-w-5xl space-y-6 px-4 py-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h1 className="text-2xl font-semibold text-gray-900">Overview</h1>
           {data && data.pending_review_count > 0 ? (

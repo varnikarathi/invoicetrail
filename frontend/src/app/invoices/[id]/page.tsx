@@ -39,7 +39,7 @@ export default function InvoiceDetailPage() {
   return (
     <>
       <AppNav pendingReviewCount={pendingCount} />
-      <main className="mx-auto max-w-5xl space-y-6 px-4 py-6">
+      <main className="mx-auto w-full max-w-5xl space-y-6 px-4 py-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <Link href="/invoices" className="text-sm font-medium text-accent hover:underline">
             Back to Invoices
@@ -156,14 +156,14 @@ export default function InvoiceDetailPage() {
                     key={doc.id}
                     className="rounded border border-gray-200 bg-white p-4"
                   >
-                    <summary className="cursor-pointer text-sm font-medium text-gray-900">
+                    <summary className="cursor-pointer break-words text-sm font-medium text-gray-900">
                       {doc.subject || doc.filename} ·{" "}
                       <span className="font-normal text-gray-600">
                         {doc.source_type.toUpperCase()} from {doc.sender || "local file"}
                         {!doc.trusted_sender ? " (untrusted sender)" : ""}
                       </span>
                     </summary>
-                    <pre className="mt-3 whitespace-pre-wrap border-t border-gray-100 pt-3 font-sans text-xs text-gray-700">
+                    <pre className="mt-3 whitespace-pre-wrap break-words border-t border-gray-100 pt-3 font-sans text-xs text-gray-700">
                       {doc.raw_text}
                     </pre>
                   </details>

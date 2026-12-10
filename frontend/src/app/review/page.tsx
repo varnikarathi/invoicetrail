@@ -49,7 +49,7 @@ export default function ReviewPage() {
   return (
     <>
       <AppNav pendingReviewCount={items.length} />
-      <main className="mx-auto max-w-5xl space-y-6 px-4 py-6">
+      <main className="mx-auto w-full max-w-5xl space-y-6 px-4 py-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h1 className="text-2xl font-semibold text-gray-900">Review</h1>
           {items.length > 0 && (
@@ -106,18 +106,18 @@ export default function ReviewPage() {
             )}
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <section className="rounded border border-gray-200 bg-white p-4">
+              <section className="min-w-0 rounded border border-gray-200 bg-white p-4">
                 <h2 className="text-sm font-semibold text-gray-900">Incoming email</h2>
                 <dl className="mt-3 space-y-2 text-sm">
-                  <div className="flex justify-between gap-2">
+                  <div className="flex flex-wrap justify-between gap-x-2 gap-y-0.5">
                     <dt className="text-gray-600">From</dt>
-                    <dd className="text-right font-medium text-gray-900">
+                    <dd className="break-all text-right font-medium text-gray-900">
                       {current.email.sender || "Unknown"}
                     </dd>
                   </div>
-                  <div className="flex justify-between gap-2">
+                  <div className="flex flex-wrap justify-between gap-x-2 gap-y-0.5">
                     <dt className="text-gray-600">Subject</dt>
-                    <dd className="text-right text-gray-900">
+                    <dd className="break-words text-right text-gray-900">
                       {current.email.subject || current.email.filename}
                     </dd>
                   </div>
@@ -140,12 +140,12 @@ export default function ReviewPage() {
                     </dd>
                   </div>
                 </dl>
-                <pre className="mt-4 whitespace-pre-wrap border-t border-gray-200 pt-3 font-sans text-xs text-gray-700">
+                <pre className="mt-4 whitespace-pre-wrap break-words border-t border-gray-200 pt-3 font-sans text-xs text-gray-700">
                   {current.email.raw_text}
                 </pre>
               </section>
 
-              <section className="rounded border border-gray-200 bg-white p-4">
+              <section className="min-w-0 rounded border border-gray-200 bg-white p-4">
                 <h2 className="text-sm font-semibold text-gray-900">Candidate invoice</h2>
                 {current.candidate_invoice ? (
                   <dl className="mt-3 space-y-2 text-sm">
