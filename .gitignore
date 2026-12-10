@@ -26,6 +26,8 @@ node_modules/
 out/
 .turbo/
 npm-debug.log*
+next-env.d.ts
+*.tsbuildinfo
 
 # Databases & volumes
 *.db
