@@ -25,6 +25,12 @@ export interface OverviewResponse {
   totals_by_currency: CurrencyTotals[];
   pending_review_count: number;
   needs_attention: InvoiceSummary[];
+  last_sync: {
+    id: number;
+    status: string;
+    finished_at: string;
+    summary_text: string;
+  } | null;
 }
 
 export interface PaymentRecord {
@@ -49,10 +55,26 @@ export interface SourceDocRecord {
   raw_text: string;
 }
 
+export interface ReminderDraftRecord {
+  id: number;
+  recipient_email: string;
+  subject: string;
+  body: string;
+  status: "draft" | "edited" | "approved";
+  updated_at: string;
+  approved_at: string | null;
+}
+
 export interface InvoiceDetail extends InvoiceSummary {
   issue_date: string;
   payments: PaymentRecord[];
   source_documents: SourceDocRecord[];
+  draft_eligibility: {
+    eligible: boolean;
+    reason: string | null;
+    client_email: string | null;
+  };
+  reminder_draft: ReminderDraftRecord | null;
 }
 
 export interface ReviewItemRecord {
@@ -135,5 +157,96 @@ export function postReviewDecision(
   return requestJson(`/api/review/${reviewId}/decision`, {
     method: "POST",
     body: JSON.stringify({ decision }),
+  });
+}
+
+export interface AskCitation {
+  source_type: "invoice" | "email";
+  id: number;
+  label: string;
+  href: string | null;
+  snippet: string;
+}
+
+export interface AskResponse {
+  answer: string;
+  route: "sql_query" | "email_search" | "no_evidence" | "out_of_scope";
+  query_name: string | null;
+  citations: AskCitation[];
+}
+
+export function postAsk(question: string): Promise<AskResponse> {
+  return requestJson<AskResponse>("/api/ask", {
+    method: "POST",
+    body: JSON.stringify({ question }),
+  });
+}
+
+export function triggerSync(): Promise<{
+  id: number;
+  status: string;
+  documents_ingested: number;
+  invoices_updated: number;
+  drafts_created: number;
+  finished_at: string;
+}> {
+  return requestJson("/api/sync", { method: "POST" });
+}
+
+export function generateReminderDraft(
+  invoiceId: number | string,
+  forceOverwrite = false
+): Promise<ReminderDraftRecord & { preserved_existing_edits?: boolean }> {
+  return requestJson(`/api/invoices/${invoiceId}/reminder-draft`, {
+    method: "POST",
+    body: JSON.stringify({ force_overwrite: forceOverwrite }),
+  });
+}
+
+export function updateReminderDraft(
+  invoiceId: number | string,
+  subject: string,
+  body: string
+): Promise<ReminderDraftRecord> {
+  return requestJson(`/api/invoices/${invoiceId}/reminder-draft`, {
+    method: "PATCH",
+    body: JSON.stringify({ subject, body }),
+  });
+}
+
+export function approveReminderDraft(
+  invoiceId: number | string
+): Promise<ReminderDraftRecord> {
+  return requestJson(`/api/invoices/${invoiceId}/reminder-draft/approve`, {
+    method: "POST",
+  });
+}
+
+export interface GmailStatusResponse {
+  enabled: boolean;
+  connected: boolean;
+  scope: string;
+  query: string;
+  llm_provider: string;
+  is_remote_llm: boolean;
+  allow_real_mail_to_remote_llm: boolean;
+  remote_llm_warning: string | null;
+}
+
+export function fetchGmailStatus(): Promise<GmailStatusResponse> {
+  return requestJson<GmailStatusResponse>("/api/gmail/status");
+}
+
+export function fetchGmailConnectUrl(): Promise<{ url: string }> {
+  return requestJson<{ url: string }>("/api/gmail/connect-url");
+}
+
+export function disconnectGmail(): Promise<{
+  disconnected: boolean;
+  deleted_documents: number;
+}> {
+  return requestJson("/api/gmail/disconnect", {
+    method: "POST",
+    body: JSON.stringify({ confirm: true }),
   });
 }

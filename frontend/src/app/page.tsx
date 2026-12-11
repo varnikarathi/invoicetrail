@@ -5,19 +5,33 @@ import React, { useCallback, useEffect, useState } from "react";
 import { AppNav } from "@/components/AppNav";
 import { StateBox } from "@/components/StateBox";
 import { StatusBadge } from "@/components/StatusBadge";
-import { fetchOverview, OverviewResponse } from "@/lib/api";
+import {
+  disconnectGmail,
+  fetchGmailConnectUrl,
+  fetchGmailStatus,
+  fetchOverview,
+  GmailStatusResponse,
+  OverviewResponse,
+  triggerSync,
+} from "@/lib/api";
 
 export default function OverviewPage() {
   const [data, setData] = useState<OverviewResponse | null>(null);
+  const [gmail, setGmail] = useState<GmailStatusResponse | null>(null);
   const [loading, setLoading] = useState(true);
+  const [syncing, setSyncing] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetchOverview();
+      const [res, gm] = await Promise.all([
+        fetchOverview(),
+        fetchGmailStatus().catch(() => null),
+      ]);
       setData(res);
+      setGmail(gm);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not load overview.");
     } finally {
@@ -29,27 +43,55 @@ export default function OverviewPage() {
     load();
   }, [load]);
 
+  async function handleSync() {
+    setSyncing(true);
+    setError(null);
+    try {
+      await triggerSync();
+      await load();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Sync failed.");
+    } finally {
+      setSyncing(false);
+    }
+  }
+
   return (
     <>
       <AppNav pendingReviewCount={data?.pending_review_count} />
       <main className="mx-auto w-full max-w-5xl space-y-6 px-4 py-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <h1 className="text-2xl font-semibold text-gray-900">Overview</h1>
-          {data && data.pending_review_count > 0 ? (
-            <Link
-              href="/review"
-              className="rounded bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent-hover"
+          <div>
+            <h1 className="text-2xl font-semibold text-gray-900">Overview</h1>
+            <p className="mt-1 text-xs text-gray-600">
+              {data?.last_sync ? data.last_sync.summary_text : "Not synced yet"}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              disabled={syncing}
+              onClick={handleSync}
+              className="rounded border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-900 hover:bg-gray-50 disabled:opacity-50"
             >
-              Review next ({data.pending_review_count})
-            </Link>
-          ) : (
-            <Link
-              href="/invoices"
-              className="rounded bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent-hover"
-            >
-              View all invoices
-            </Link>
-          )}
+              {syncing ? "Syncing..." : "Sync now"}
+            </button>
+            {data && data.pending_review_count > 0 ? (
+              <Link
+                href="/review"
+                className="rounded bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent-hover"
+              >
+                Review next ({data.pending_review_count})
+              </Link>
+            ) : (
+              <Link
+                href="/invoices"
+                className="rounded bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent-hover"
+              >
+                View all invoices
+              </Link>
+            )}
+          </div>
         </div>
 
         {loading && (
@@ -167,6 +209,73 @@ export default function OverviewPage() {
                 </div>
               )}
             </section>
+
+            {gmail && (
+              <section
+                aria-label="Gmail import settings"
+                className="rounded border border-gray-200 bg-white p-4"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h2 className="text-sm font-semibold text-gray-900">
+                      Gmail import (read-only)
+                    </h2>
+                    <p className="mt-1 text-xs text-gray-600">
+                      Status:{" "}
+                      {!gmail.enabled
+                        ? "Off (GMAIL_ENABLED=false)"
+                        : gmail.connected
+                        ? `Connected (${gmail.query})`
+                        : "Enabled, not connected"}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {gmail.enabled && !gmail.connected && (
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          try {
+                            const { url } = await fetchGmailConnectUrl();
+                            window.location.href = url;
+                          } catch (err) {
+                            setError(
+                              err instanceof Error ? err.message : "Cannot connect Gmail."
+                            );
+                          }
+                        }}
+                        className="rounded border border-gray-300 bg-white px-3 py-1.5 text-xs font-medium text-gray-900 hover:bg-gray-50"
+                      >
+                        Connect Gmail
+                      </button>
+                    )}
+                    {gmail.connected && (
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          if (
+                            !window.confirm(
+                              "Disconnect Gmail and permanently delete all Gmail-imported emails, invoices, and payments?"
+                            )
+                          ) {
+                            return;
+                          }
+                          await disconnectGmail();
+                          await load();
+                        }}
+                        className="rounded border border-red-300 bg-white px-3 py-1.5 text-xs font-medium text-red-800 hover:bg-red-50"
+                      >
+                        Disconnect and delete imported data
+                      </button>
+                    )}
+                  </div>
+                </div>
+                {gmail.remote_llm_warning && (
+                  <p className="mt-3 rounded border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+                    {gmail.remote_llm_warning}
+                  </p>
+                )}
+              </section>
+            )}
           </>
         )}
       </main>

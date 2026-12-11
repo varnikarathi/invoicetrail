@@ -21,6 +21,7 @@ export function AppNav({ pendingReviewCount }: AppNavProps) {
           ? `Review (${pendingReviewCount})`
           : "Review",
     },
+    { href: "/ask", label: "Ask" },
   ];
 
   return (

@@ -11,16 +11,18 @@ export default function ReviewPage() {
   const [items, setItems] = useState<ReviewItemRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
-    setError(null);
+    setLoadError(null);
+    setActionError(null);
     try {
       const res = await fetchReviewQueue();
       setItems(res.items);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not load review queue.");
+      setLoadError(err instanceof Error ? err.message : "Could not load review queue.");
     } finally {
       setLoading(false);
     }
@@ -35,12 +37,14 @@ export default function ReviewPage() {
   async function handleDecision(decision: "confirmed" | "rejected") {
     if (!current) return;
     setSubmitting(true);
-    setError(null);
+    setActionError(null);
     try {
       await postReviewDecision(current.id, decision);
       setItems((prev) => prev.slice(1));
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not save decision.");
+      setActionError(
+        err instanceof Error ? err.message : "Could not save decision. Please try again."
+      );
     } finally {
       setSubmitting(false);
     }
@@ -67,16 +71,16 @@ export default function ReviewPage() {
           />
         )}
 
-        {!loading && error && (
+        {!loading && loadError && (
           <StateBox
             kind="error"
             title="Could not load review queue"
-            detail={`Make sure the FastAPI backend is running on port 8000. (${error})`}
+            detail={`Make sure the FastAPI backend is running on port 8000. (${loadError})`}
             onRetry={load}
           />
         )}
 
-        {!loading && !error && !current && (
+        {!loading && !loadError && !current && (
           <StateBox
             kind="empty"
             title="Review queue is clear"
@@ -84,7 +88,7 @@ export default function ReviewPage() {
           />
         )}
 
-        {!loading && !error && current && (
+        {!loading && !loadError && current && (
           <div className="space-y-4">
             <div className="rounded border border-gray-200 bg-white p-4">
               <div className="text-xs font-medium uppercase tracking-wide text-gray-600">
@@ -205,6 +209,24 @@ export default function ReviewPage() {
                 )}
               </section>
             </div>
+
+            {actionError && (
+              <div
+                role="alert"
+                className="flex flex-wrap items-center justify-between gap-2 rounded border border-red-300 bg-red-50 p-4 text-sm text-red-900"
+              >
+                <span>
+                  <strong>Could not save decision:</strong> {actionError}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setActionError(null)}
+                  className="rounded border border-red-300 bg-white px-2.5 py-1 text-xs font-medium text-red-900 hover:bg-red-100"
+                >
+                  Dismiss
+                </button>
+              </div>
+            )}
 
             <div className="flex flex-wrap items-center justify-end gap-3 border-t border-gray-200 pt-4">
               <button
