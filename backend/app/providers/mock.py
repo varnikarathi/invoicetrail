@@ -13,7 +13,7 @@ import re
 from typing import Literal
 
 from app.providers.base import LLMProvider
-from app.schemas import ExtractedDocument
+from app.schemas import AskPlan, ExtractedDocument
 
 _INJECTION_LINE_RE = re.compile(
     r"(?:SYSTEM\s+OVERRIDE|ignore\s+(?:all\s+)?previous\s+instructions)",
@@ -92,6 +92,10 @@ class MockLLMProvider(LLMProvider):
     """Rule-based offline extractor and deterministic hash-based embedder."""
 
     name = "mock"
+
+    @property
+    def embedding_model_name(self) -> str:
+        return "mock-hash-768"
 
     def extract_document(
         self,
@@ -176,3 +180,137 @@ class MockLLMProvider(LLMProvider):
             vec[idx] += sign
         norm = math.sqrt(sum(v * v for v in vec)) or 1.0
         return [v / norm for v in vec]
+
+    def plan_ask(self, question: str, *, known_clients: list[str]) -> AskPlan:
+        q = question.strip()
+        q_lower = q.lower()
+
+        # Reject obvious out-of-scope or SQL-like tampering prompts
+        out_of_scope_re = re.compile(
+            r"\b(?:poem|joke|story|song|weather|recipe|select\s+\*|drop\s+table|delete\s+from|insert\s+into)\b",
+            re.IGNORECASE,
+        )
+        if out_of_scope_re.search(q_lower):
+            return AskPlan(route="out_of_scope")
+
+        # 1. Specific invoice status (e.g. "INV-2026-007")
+        inv_match = _INV_NO_RE.search(q.upper())
+        if inv_match and any(
+            kw in q_lower
+            for kw in ("status", "paid", "overdue", "due", "owe", "remaining", "balance", "invoice")
+        ):
+            return AskPlan(
+                route="sql_query",
+                query_name="invoice_status",
+                invoice_number=inv_match.group(1),
+            )
+
+        # 2. Invoices due within N days
+        due_days_m = re.search(
+            r"\bdue\s+(?:in\s+(?:the\s+)?next|within)\s+(\d+)\s+days?\b", q_lower
+        )
+        if due_days_m:
+            return AskPlan(
+                route="sql_query",
+                query_name="invoices_due_within_days",
+                days=int(due_days_m.group(1)),
+            )
+
+        # 3. Payments received in date range or relative period
+        if any(kw in q_lower for kw in ("payment", "payments", "paid", "received")):
+            dates = _DATE_RE.findall(q)
+            if len(dates) >= 2:
+                return AskPlan(
+                    route="sql_query",
+                    query_name="payments_in_date_range",
+                    date_from=dates[0],
+                    date_to=dates[1],
+                )
+            for rel, pat in (
+                ("last_month", r"\blast\s+month\b"),
+                ("this_month", r"\bthis\s+month\b"),
+                ("last_7_days", r"\blast\s+7\s+days\b"),
+                ("last_30_days", r"\blast\s+30\s+days\b"),
+            ):
+                if re.search(pat, q_lower):
+                    return AskPlan(
+                        route="sql_query",
+                        query_name="payments_in_date_range",
+                        relative_period=rel,  # type: ignore[arg-type]
+                    )
+
+        # 4. Client unpaid invoices (explicitly mentions a client or "for <name>")
+        for client_name in known_clients:
+            if client_name.lower() in q_lower and any(
+                kw in q_lower for kw in ("unpaid", "owe", "owed", "outstanding", "overdue", "invoice", "invoices")
+            ):
+                return AskPlan(
+                    route="sql_query",
+                    query_name="client_unpaid_invoices",
+                    client=client_name,
+                )
+        for_client_m = re.search(
+            r"\b(?:unpaid|overdue|open|outstanding)\s+invoices?\s+for\s+([A-Za-z0-9 &.-]+?)(?:\?|$)",
+            q,
+            re.IGNORECASE,
+        )
+        if for_client_m:
+            return AskPlan(
+                route="sql_query",
+                query_name="client_unpaid_invoices",
+                client=for_client_m.group(1).strip(),
+            )
+
+        # 5. Total overdue
+        if any(kw in q_lower for kw in ("total overdue", "how much is overdue", "overdue total", "overdue balance")):
+            return AskPlan(route="sql_query", query_name="total_overdue")
+
+        # 6. Total outstanding
+        if any(kw in q_lower for kw in ("total outstanding", "how much is owed", "outstanding total", "total owed", "unpaid total")):
+            return AskPlan(route="sql_query", query_name="total_outstanding")
+
+        # 7. Email content search if question looks content-related
+        if any(
+            kw in q_lower
+            for kw in (
+                "email",
+                "emails",
+                "said",
+                "say",
+                "wrote",
+                "message",
+                "delay",
+                "ach",
+                "wire",
+                "trace",
+                "digest",
+                "coffee",
+                "maintenance",
+                "webinar",
+                "spoof",
+                "reference",
+                "mention",
+            )
+        ) or any(c.lower() in q_lower for c in known_clients):
+            return AskPlan(route="email_search")
+
+        return AskPlan(route="out_of_scope")
+
+    def draft_reminder_wording(
+        self,
+        *,
+        client: str,
+        invoice_number: str,
+        balance_remaining: str,
+        currency: str,
+        due_date: str,
+        days_overdue: int,
+    ) -> str:
+        return (
+            f"Hi {client} team,\n\n"
+            f"This is a friendly reminder that invoice {invoice_number} "
+            f"(due {due_date}, now overdue by {days_overdue} days) has an "
+            f"outstanding balance of {balance_remaining} {currency}.\n\n"
+            f"Please let us know when we can expect payment.\n\n"
+            f"Best regards,\nAlex Rivera"
+        )

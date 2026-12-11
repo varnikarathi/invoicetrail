@@ -64,6 +64,9 @@ def ingest_document(
     raw_text: str,
     extracted: ExtractedDocument,
     trusted_domains: Iterable[str],
+    origin: Literal["seed", "gmail"] = "seed",
+    direction: Literal["incoming", "outgoing"] = "incoming",
+    trusted_override: bool | None = None,
 ) -> SourceDocument:
     """Persist an extracted document and create its Invoice or Payment row if new."""
     existing = session.scalar(
@@ -72,9 +75,14 @@ def ingest_document(
     if existing is not None:
         return existing
 
-    trusted = True if source_type == "pdf" else is_trusted_sender(sender, trusted_domains)
+    if trusted_override is not None:
+        trusted = trusted_override
+    else:
+        trusted = True if source_type == "pdf" else is_trusted_sender(sender, trusted_domains)
     doc = SourceDocument(
         external_id=external_id,
+        origin=origin,
+        direction=direction,
         source_type=source_type,
         filename=filename,
         sender=sender,

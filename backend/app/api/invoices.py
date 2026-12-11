@@ -4,11 +4,20 @@ from __future__ import annotations
 
 from decimal import Decimal
 from fastapi import APIRouter, Depends, HTTPException, Query
+from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.config import Settings, get_settings
 from app.deps import get_db
-from app.models import Invoice, Payment, ReviewItem, SourceDocument
+from app.models import Invoice, Payment, ReminderDraft, ReviewItem, SourceDocument
+from app.providers import get_llm_provider
+from app.services.reminders import (
+    approve_reminder_draft,
+    check_draft_eligibility,
+    generate_reminder_draft,
+    update_reminder_draft,
+)
 
 router = APIRouter(prefix="/api/invoices", tags=["invoices"])
 
@@ -98,7 +107,31 @@ def get_invoice_detail(invoice_id: int, db: Session = Depends(get_db)) -> dict:
         .order_by(SourceDocument.id.asc())
     ).all()
 
+    settings = get_settings()
+    eligible, ineligible_reason, client_email = check_draft_eligibility(
+        inv, settings.trusted_domain_set
+    )
+    draft = db.scalar(select(ReminderDraft).where(ReminderDraft.invoice_id == inv.id))
+
     data = _serialize_invoice_summary(inv)
+    data["draft_eligibility"] = {
+        "eligible": eligible,
+        "reason": ineligible_reason,
+        "client_email": client_email,
+    }
+    data["reminder_draft"] = (
+        {
+            "id": draft.id,
+            "recipient_email": draft.recipient_email,
+            "subject": draft.subject,
+            "body": draft.body,
+            "status": draft.status,
+            "updated_at": draft.updated_at.isoformat(),
+            "approved_at": draft.approved_at.isoformat() if draft.approved_at else None,
+        }
+        if draft is not None
+        else None
+    )
     data["payments"] = [
         {
             "id": p.id,
@@ -126,3 +159,80 @@ def get_invoice_detail(invoice_id: int, db: Session = Depends(get_db)) -> dict:
         for d in docs
     ]
     return data
+
+
+class GenerateDraftRequest(BaseModel):
+    force_overwrite: bool = False
+
+
+class UpdateDraftRequest(BaseModel):
+    subject: str
+    body: str
+
+
+def _serialize_draft(draft: ReminderDraft, *, preserved: bool = False) -> dict:
+    return {
+        "id": draft.id,
+        "invoice_id": draft.invoice_id,
+        "recipient_email": draft.recipient_email,
+        "subject": draft.subject,
+        "body": draft.body,
+        "status": draft.status,
+        "updated_at": draft.updated_at.isoformat(),
+        "approved_at": draft.approved_at.isoformat() if draft.approved_at else None,
+        "preserved_existing_edits": preserved,
+    }
+
+
+@router.post("/{invoice_id}/reminder-draft")
+def post_generate_draft(
+    invoice_id: int,
+    body: GenerateDraftRequest = GenerateDraftRequest(),
+    db: Session = Depends(get_db),
+    settings: Settings = Depends(get_settings),
+) -> dict:
+    provider = get_llm_provider(settings)
+    try:
+        draft, preserved = generate_reminder_draft(
+            db,
+            invoice_id=invoice_id,
+            provider=provider,
+            trusted_domains=settings.trusted_domain_set,
+            force_overwrite=body.force_overwrite,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    db.commit()
+    return _serialize_draft(draft, preserved=preserved)
+
+
+@router.patch("/{invoice_id}/reminder-draft")
+def patch_update_draft(
+    invoice_id: int,
+    body: UpdateDraftRequest,
+    db: Session = Depends(get_db),
+) -> dict:
+    try:
+        draft = update_reminder_draft(
+            db,
+            invoice_id=invoice_id,
+            subject=body.subject,
+            body=body.body,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    db.commit()
+    return _serialize_draft(draft)
+
+
+@router.post("/{invoice_id}/reminder-draft/approve")
+def post_approve_draft(
+    invoice_id: int,
+    db: Session = Depends(get_db),
+) -> dict:
+    try:
+        draft = approve_reminder_draft(db, invoice_id=invoice_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    db.commit()
+    return _serialize_draft(draft)

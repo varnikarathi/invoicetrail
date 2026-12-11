@@ -6,6 +6,7 @@ from app.config import Settings, get_settings
 from app.providers.base import LLMProvider
 from app.providers.gemini import GeminiLLMProvider
 from app.providers.mock import MockLLMProvider
+from app.providers.ollama import OllamaLLMProvider
 
 
 def get_llm_provider(settings: Settings | None = None) -> LLMProvider:
@@ -13,6 +14,12 @@ def get_llm_provider(settings: Settings | None = None) -> LLMProvider:
     provider_name = cfg.llm_provider.strip().lower()
     if provider_name == "mock":
         return MockLLMProvider()
+    if provider_name == "ollama":
+        return OllamaLLMProvider(
+            base_url=cfg.ollama_base_url,
+            llm_model=cfg.ollama_llm_model,
+            embedding_model=cfg.ollama_embedding_model,
+        )
     if provider_name == "gemini":
         if not cfg.gemini_api_key:
             raise ValueError("GEMINI_API_KEY must be set when LLM_PROVIDER=gemini")

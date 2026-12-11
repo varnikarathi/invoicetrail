@@ -5,7 +5,13 @@
 *.pem
 *.key
 credentials.json
+credentials*.json
 token.json
+token*.json
+*gmail_token*
+
+# Private real-email evaluation set (never commit)
+data/private/
 
 # Python
 .venv/

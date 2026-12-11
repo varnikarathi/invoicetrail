@@ -128,3 +128,19 @@ def test_review_queue_confirm_and_reject_persist(
 
     inv_detail = client.get(f"/api/invoices/{cand_id}").json()
     assert inv_detail["status"] == "paid"
+
+
+def test_seed_fake_data_env_flag_disables_seeding(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("SEED_FAKE_DATA", "false")
+    get_settings.cache_clear()
+    try:
+        db_file = tmp_path / "no_seed.db"
+        app = create_app(database_url=f"sqlite:///{db_file}", seed_on_startup=None)
+        init_db(app.state.engine)
+        assert get_settings().seed_fake_data is False
+        c = _SyncASGITestClient(app)
+        assert c.get("/api/invoices").json()["total"] == 0
+    finally:
+        get_settings.cache_clear()

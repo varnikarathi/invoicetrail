@@ -12,6 +12,7 @@ from sqlalchemy.orm import Session
 from app.config import Settings
 from app.models import SourceDocument
 from app.providers import get_llm_provider
+from app.services.embeddings import index_document_embedding
 from app.services.extraction import extract_email, extract_pdf, format_email_text, read_pdf_text
 from app.services.reconcile import ingest_document, reconcile_all
 
@@ -34,7 +35,7 @@ def seed_fake_dataset_if_empty(session: Session, settings: Settings) -> bool:
         for path in sorted(emails_dir.glob("email_*.json")):
             email_data = json.loads(path.read_text(encoding="utf-8"))
             extracted = extract_email(email_data, provider)
-            ingest_document(
+            doc = ingest_document(
                 session,
                 external_id=email_data["id"],
                 source_type="email",
@@ -46,12 +47,13 @@ def seed_fake_dataset_if_empty(session: Session, settings: Settings) -> bool:
                 extracted=extracted,
                 trusted_domains=trusted,
             )
+            index_document_embedding(doc, provider)
 
     pdfs_dir = DATA_DIR / "pdfs"
     if pdfs_dir.exists():
         for path in sorted(pdfs_dir.glob("invoice_*.pdf")):
             extracted = extract_pdf(path, provider)
-            ingest_document(
+            doc = ingest_document(
                 session,
                 external_id=path.stem,
                 source_type="pdf",
@@ -63,6 +65,7 @@ def seed_fake_dataset_if_empty(session: Session, settings: Settings) -> bool:
                 extracted=extracted,
                 trusted_domains=trusted,
             )
+            index_document_embedding(doc, provider)
 
     reconcile_all(session, today=REFERENCE_TODAY, trusted_domains=trusted)
     return True
